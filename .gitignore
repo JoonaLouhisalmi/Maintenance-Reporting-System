@@ -1,0 +1,33 @@
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.cache/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# User uploads / persistent storage
+Backend/storage/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE
+.vscode/
+.idea/
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

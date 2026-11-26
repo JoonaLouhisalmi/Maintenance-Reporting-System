@@ -1,0 +1,75 @@
+<section class="account-card">
+
+  <h2>
+    Oma tili
+  </h2>
+
+  <h3>
+    Vaihda salasana
+  </h3>
+
+  <label for="currentPassword">
+    Nykyinen salasana
+  </label>
+
+  <input
+    id="currentPassword"
+    type="password"
+    autocomplete="current-password"
+    [formControl]="currentPassword">
+
+  <label for="newPassword">
+    Uusi salasana
+  </label>
+
+  <input
+    id="newPassword"
+    type="password"
+    autocomplete="new-password"
+    [formControl]="newPassword">
+
+  <label for="confirmPassword">
+    Uusi salasana uudelleen
+  </label>
+
+  <input
+    id="confirmPassword"
+    type="password"
+    autocomplete="new-password"
+    [formControl]="confirmPassword">
+
+  @if (
+    newPassword.invalid &&
+    newPassword.touched
+  ) {
+    <p class="error">
+      Salasanassa pitää olla vähintään 8 merkkiä.
+    </p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  @if (successMessage()) {
+    <p class="success">
+      {{ successMessage() }}
+    </p>
+  }
+
+  <button
+    type="button"
+    [disabled]="sending()"
+    (click)="changePassword()">
+
+    @if (sending()) {
+      Tallennetaan...
+    } @else {
+      Vaihda salasana
+    }
+
+  </button>
+
+</section>

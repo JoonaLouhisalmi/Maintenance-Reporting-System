@@ -1,0 +1,36 @@
+.account-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.account-card h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.account-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.account-card button {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 550px) {
+  .account-card {
+    padding: 1.2rem;
+  }
+}

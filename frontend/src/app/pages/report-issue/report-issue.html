@@ -1,0 +1,170 @@
+<section class="report-card">
+
+  <h2>
+    Ilmoita vika
+  </h2>
+
+  <label for="reporterName">
+    Ilmoittaja
+  </label>
+
+  <input
+    id="reporterName"
+    type="text"
+    [formControl]="reporterName">
+
+  @if (
+    reporterName.invalid &&
+    reporterName.touched
+  ) {
+    <p class="error">
+      Ilmoittajan nimi on pakollinen.
+    </p>
+  }
+
+  <label for="description">
+    Vikakuvaus
+  </label>
+
+  <textarea
+    id="description"
+    rows="6"
+    [formControl]="description"
+    placeholder="Kuvaile vika mahdollisimman selkeästi.">
+  </textarea>
+
+  @if (
+    description.invalid &&
+    description.touched
+  ) {
+    <p class="error">
+      Vikakuvaus on pakollinen.
+    </p>
+  }
+
+  <section class="attachments">
+
+    <h3>
+      Kuvat ja videot
+    </h3>
+
+    <!--
+      capture="environment" pyytää
+      puhelimella takakameraa.
+    -->
+    <input
+      #cameraInput
+      type="file"
+      accept="image/*"
+      capture="environment"
+      hidden
+      (change)="
+        onFilesSelected($event)
+      ">
+
+    <input
+      #mediaInput
+      type="file"
+      accept="image/*,video/*"
+      multiple
+      hidden
+      (change)="
+        onFilesSelected($event)
+      ">
+
+    <div class="attachment-actions">
+
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="sending()"
+        (click)="
+          cameraInput.click()
+        ">
+
+        📷 Ota kuva
+      </button>
+
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="sending()"
+        (click)="
+          mediaInput.click()
+        ">
+
+        Valitse kuva tai video
+      </button>
+
+    </div>
+
+    @if (
+      selectedFiles().length > 0
+    ) {
+
+      <div class="selected-files">
+
+        <strong>
+          Valitut liitteet
+        </strong>
+
+        @for (
+          file of selectedFiles();
+          track $index;
+          let index = $index
+        ) {
+
+          <div class="selected-file">
+
+            <span>
+              {{ file.name }}
+            </span>
+
+            <button
+              type="button"
+              class="secondary"
+              [disabled]="sending()"
+              (click)="
+                removeFile(index)
+              ">
+
+              Poista
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+  @if (errorMessage()) {
+    <p class="error">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  @if (successMessage()) {
+    <p class="success">
+      {{ successMessage() }}
+    </p>
+  }
+
+  <button
+    type="button"
+    class="submit-button"
+    [disabled]="sending()"
+    (click)="submitIssue()">
+
+    @if (sending()) {
+      Lähetetään...
+    } @else {
+      Lähetä vikailmoitus
+    }
+
+  </button>
+
+</section>

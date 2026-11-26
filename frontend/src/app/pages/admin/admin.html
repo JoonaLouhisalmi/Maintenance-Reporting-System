@@ -1,0 +1,216 @@
+<section class="admin-page">
+
+  <div class="admin-header">
+    <div>
+      <h2>Käyttäjähallinta</h2>
+
+      <p>
+        Luo huollon käyttäjiä ja hallitse
+        käyttöoikeuksia.
+      </p>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="message error">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  @if (successMessage()) {
+    <p class="message success">
+      {{ successMessage() }}
+    </p>
+  }
+
+  <section class="create-card">
+
+    <h3>Luo käyttäjä</h3>
+
+    <label for="name">
+      Nimi
+    </label>
+
+    <input
+      id="name"
+      type="text"
+      [formControl]="name">
+
+    <label for="username">
+      Käyttäjätunnus
+    </label>
+
+    <input
+      id="username"
+      type="text"
+      autocomplete="off"
+      [formControl]="username">
+
+    <label for="password">
+      Salasana
+    </label>
+
+    <input
+      id="password"
+      type="password"
+      autocomplete="new-password"
+      [formControl]="password">
+
+    <label for="role">
+      Rooli
+    </label>
+
+    <select
+      id="role"
+      [formControl]="role">
+
+      <option value="MAINTENANCE">
+        Huolto
+      </option>
+
+      <option value="ADMIN">
+        Ylläpitäjä
+      </option>
+
+    </select>
+
+    @if (
+      password.invalid &&
+      password.touched
+    ) {
+      <p class="field-error">
+        Salasanassa pitää olla vähintään
+        8 merkkiä.
+      </p>
+    }
+
+    <button
+      type="button"
+      (click)="createUser()"
+      [disabled]="sending()">
+
+      @if (sending()) {
+        Luodaan...
+      } @else {
+        Luo käyttäjä
+      }
+
+    </button>
+
+  </section>
+
+  <section class="users-section">
+
+    <h3>Käyttäjät</h3>
+
+    @if (loading()) {
+      <p>Ladataan...</p>
+    } @else {
+
+      <div class="user-list">
+
+        @for (
+          user of users();
+          track user.id
+        ) {
+          <article
+            class="user-card"
+            [class.inactive]="
+              !user.active
+            ">
+
+            <div class="user-main">
+
+              <div>
+                <strong>
+                  {{ user.name }}
+                </strong>
+
+                <div class="username">
+                  {{ user.username }}
+                </div>
+              </div>
+
+              <div class="badges">
+
+                <span class="role-badge">
+                  {{
+                    user.role === 'ADMIN'
+                      ? 'Ylläpitäjä'
+                      : 'Huolto'
+                  }}
+                </span>
+
+                <span
+                  class="status-badge"
+                  [class.active]="
+                    user.active
+                  ">
+
+                  {{
+                    user.active
+                      ? 'Aktiivinen'
+                      : 'Poistettu käytöstä'
+                  }}
+
+                </span>
+
+              </div>
+
+            </div>
+
+            <div class="user-meta">
+              Luotu
+              {{
+                user.createdAt
+                  | date:'dd.MM.yyyy HH:mm'
+              }}
+            </div>
+
+            <div class="user-actions">
+
+              <button
+                type="button"
+                class="secondary"
+                (click)="toggleRole(user)">
+
+                {{
+                  user.role === 'ADMIN'
+                    ? 'Vaihda huolloksi'
+                    : 'Tee ylläpitäjäksi'
+                }}
+
+              </button>
+
+              <button
+                type="button"
+                class="secondary"
+                (click)="toggleActive(user)">
+
+                {{
+                  user.active
+                    ? 'Poista käytöstä'
+                    : 'Aktivoi'
+                }}
+
+              </button>
+
+              <button
+                type="button"
+                class="secondary"
+                (click)="resetPassword(user)">
+
+                Aseta uusi salasana
+              </button>
+
+            </div>
+
+          </article>
+        }
+
+      </div>
+    }
+
+  </section>
+
+</section>

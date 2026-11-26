@@ -1,0 +1,347 @@
+<section class="maintenance-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Huolto</h1>
+      <p class="page-description">
+        Avoimet vikailmoitukset ja työn alla olevat huoltotyöt.
+      </p>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="message error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="empty-state">
+      Ladataan vikailmoituksia...
+    </div>
+  } @else {
+
+    <section class="issue-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Uudet viat</h2>
+          <p>
+            Odottavat käsittelyä
+          </p>
+        </div>
+
+        <span class="count-badge">
+          {{ newIssues().length }}
+        </span>
+      </div>
+
+      @if (newIssues().length === 0) {
+
+        <div class="empty-state">
+          Ei uusia vikailmoituksia.
+        </div>
+
+      } @else {
+
+        <div class="issue-list">
+
+          @for (
+            issue of newIssues();
+            track issue.id
+          ) {
+
+            <article class="issue-card">
+
+              <div class="card-top">
+
+                <span class="status-badge status-new">
+                  Uusi
+                </span>
+
+                <span class="issue-id">
+                  #{{ issue.id }}
+                </span>
+
+              </div>
+
+              <h3 class="issue-description">
+                {{ issue.description }}
+              </h3>
+
+              <div class="issue-meta">
+
+                <div class="meta-item">
+                  <span class="meta-label">
+                    Ilmoittaja
+                  </span>
+
+                  <span class="meta-value">
+                    {{ issue.reporterName }}
+                  </span>
+                </div>
+
+                <div class="meta-item">
+                  <span class="meta-label">
+                    Ilmoitettu
+                  </span>
+
+                  <span class="meta-value">
+                    {{ issue.createdAt | date:'dd.MM.yyyy HH:mm' }}
+                  </span>
+                </div>
+
+              </div>
+
+              @if (issue.attachments.length > 0) {
+
+                <div class="attachments">
+
+                  @for (
+                    attachment of issue.attachments;
+                    track attachment.id
+                  ) {
+
+                    @if (isImage(attachment.contentType)) {
+
+                      <img
+                        class="attachment-preview"
+                        [src]="fileUrl(attachment.filePath)"
+                        [alt]="attachment.originalFileName">
+
+                    } @else if (
+                      isVideo(attachment.contentType)
+                    ) {
+
+                      <video
+                        class="attachment-preview"
+                        controls
+                        preload="metadata">
+
+                        <source
+                          [src]="fileUrl(attachment.filePath)"
+                          [type]="attachment.contentType">
+
+                      </video>
+
+                    }
+
+                  }
+
+                </div>
+
+              }
+
+              <div class="card-actions">
+
+                <a
+                  class="button button-secondary"
+                  [routerLink]="[
+                    '/maintenance',
+                    issue.id
+                  ]">
+
+                  Avaa
+                </a>
+
+                <button
+                  type="button"
+                  class="button button-primary"
+                  [disabled]="actionIssueId() !== null"
+                  (click)="startIssue(issue.id)">
+
+                  @if (
+                    actionIssueId() === issue.id
+                  ) {
+                    Odota...
+                  } @else {
+                    Ota työn alle
+                  }
+
+                </button>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <section class="issue-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Työn alla</h2>
+          <p>
+            Käynnissä olevat huoltotyöt
+          </p>
+        </div>
+
+        <span class="count-badge">
+          {{ inProgressIssues().length }}
+        </span>
+
+      </div>
+
+      @if (
+        inProgressIssues().length === 0
+      ) {
+
+        <div class="empty-state">
+          Ei työn alla olevia vikailmoituksia.
+        </div>
+
+      } @else {
+
+        <div class="issue-list">
+
+          @for (
+            issue of inProgressIssues();
+            track issue.id
+          ) {
+
+            <article class="issue-card">
+
+              <div class="card-top">
+
+                <span class="status-badge status-progress">
+                  Työn alla
+                </span>
+
+                <span class="issue-id">
+                  #{{ issue.id }}
+                </span>
+
+              </div>
+
+              <h3 class="issue-description">
+                {{ issue.description }}
+              </h3>
+
+              <div class="issue-meta">
+
+                <div class="meta-item">
+                  <span class="meta-label">
+                    Ilmoittaja
+                  </span>
+
+                  <span class="meta-value">
+                    {{ issue.reporterName }}
+                  </span>
+                </div>
+
+                <div class="meta-item">
+                  <span class="meta-label">
+                    Ilmoitettu
+                  </span>
+
+                  <span class="meta-value">
+                    {{ issue.createdAt | date:'dd.MM.yyyy HH:mm' }}
+                  </span>
+                </div>
+
+                @if (issue.assignedToName) {
+
+                  <div class="meta-item">
+                    <span class="meta-label">
+                      Huoltaja
+                    </span>
+
+                    <span class="meta-value">
+                      {{ issue.assignedToName }}
+                    </span>
+                  </div>
+
+                }
+
+              </div>
+
+              @if (issue.attachments.length > 0) {
+
+                <div class="attachments">
+
+                  @for (
+                    attachment of issue.attachments;
+                    track attachment.id
+                  ) {
+
+                    @if (isImage(attachment.contentType)) {
+
+                      <img
+                        class="attachment-preview"
+                        [src]="fileUrl(attachment.filePath)"
+                        [alt]="attachment.originalFileName">
+
+                    } @else if (
+                      isVideo(attachment.contentType)
+                    ) {
+
+                      <video
+                        class="attachment-preview"
+                        controls
+                        preload="metadata">
+
+                        <source
+                          [src]="fileUrl(attachment.filePath)"
+                          [type]="attachment.contentType">
+
+                      </video>
+
+                    }
+
+                  }
+
+                </div>
+
+              }
+
+              <div class="card-actions">
+
+                <a
+                  class="button button-secondary"
+                  [routerLink]="[
+                    '/maintenance',
+                    issue.id
+                  ]">
+
+                  Avaa
+                </a>
+
+                <button
+                  type="button"
+                  class="button button-success"
+                  [disabled]="actionIssueId() !== null"
+                  (click)="completeIssue(issue.id)">
+
+                  @if (
+                    actionIssueId() === issue.id
+                  ) {
+                    Odota...
+                  } @else {
+                    Merkitse valmiiksi
+                  }
+
+                </button>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</section>

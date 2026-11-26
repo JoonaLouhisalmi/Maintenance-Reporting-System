@@ -1,0 +1,308 @@
+.history-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.page-description {
+  margin: 0.4rem 0 0;
+
+  color: #667085;
+  font-size: 0.95rem;
+}
+
+.filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(220px, 1fr)
+    160px
+    160px;
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+
+  background: #f8f9fa;
+
+  border: 1px solid #e2e6ea;
+  border-radius: 9px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-field label {
+  color: #475467;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.filter-field input {
+  width: 100%;
+
+  padding: 0.65rem 0.75rem;
+
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #1d2939;
+
+  font: inherit;
+}
+
+.history-summary {
+  margin-bottom: 0.8rem;
+
+  color: #667085;
+  font-size: 0.88rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.history-card {
+  padding: 1.2rem 1.3rem;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e6ea;
+  border-radius: 10px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  margin-bottom: 0.75rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.28rem 0.65rem;
+
+  border-radius: 999px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-done {
+  background: #e9f7ef;
+  color: #176b43;
+}
+
+.status-cancelled {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.issue-id {
+  color: #98a2b3;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.issue-description {
+  margin: 0 0 1rem;
+
+  color: #1d2939;
+
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.8rem 2rem;
+
+  padding-top: 0.9rem;
+
+  border-top: 1px solid #eef0f2;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.15rem;
+}
+
+.meta-label {
+  color: #98a2b3;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  color: #475467;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.result-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+
+  background: #f8faf9;
+
+  border-left: 3px solid #5a9c79;
+  border-radius: 5px;
+}
+
+.result-box p {
+  margin: 0.3rem 0 0;
+
+  color: #344054;
+
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.result-label {
+  color: #667085;
+
+  font-size: 0.74rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cancelled-result {
+  background: #fdf8f7;
+  border-left-color: #d36b64;
+}
+
+.card-actions {
+  display: flex;
+
+  margin-top: 1rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 2.4rem;
+
+  padding: 0.5rem 0.85rem;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.button-secondary {
+  background: #ffffff;
+  color: #344054;
+
+  border-color: #d0d5dd;
+}
+
+.empty-state {
+  padding: 1.3rem;
+
+  background: #f8f9fa;
+
+  border: 1px dashed #d0d5dd;
+  border-radius: 8px;
+
+  color: #667085;
+  font-size: 0.92rem;
+}
+
+.message {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+
+  border-radius: 8px;
+}
+
+.error-message {
+  background: #fef3f2;
+  color: #b42318;
+
+  border: 1px solid #fecdca;
+}
+
+@media (max-width: 700px) {
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .history-card {
+    padding: 1rem;
+  }
+
+  .issue-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+
+  .issue-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.filter-actions .button {
+  min-height: 42px;
+}

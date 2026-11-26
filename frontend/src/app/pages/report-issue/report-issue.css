@@ -1,0 +1,89 @@
+.report-card {
+  width: 100%;
+  max-width: 650px;
+
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.report-card h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.report-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.attachments {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.attachment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.selected-files {
+  display: grid;
+  gap: 0.5rem;
+
+  margin-top: 1rem;
+}
+
+.selected-files > strong {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.75rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.selected-file button {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .report-card {
+    padding: 1.1rem;
+  }
+
+  .attachment-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .selected-file {
+    align-items: flex-start;
+  }
+}

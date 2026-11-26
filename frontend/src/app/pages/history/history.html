@@ -1,0 +1,295 @@
+<section class="history-page">
+
+  <header class="page-header">
+
+    <div>
+      <h1>Historia</h1>
+
+      <p class="page-description">
+        Valmiit ja peruutetut vikailmoitukset.
+      </p>
+    </div>
+
+  </header>
+
+
+  <section class="filters">
+
+    <div class="filter-field filter-search">
+
+      <label for="historySearch">
+        Haku
+      </label>
+
+      <input
+        id="historySearch"
+        type="text"
+        [ngModel]="searchText()"
+        (ngModelChange)="updateSearch($event)"
+        placeholder="Hae vikakuvauksella tai ilmoittajalla">
+
+    </div>
+
+
+    <div class="filter-field">
+
+      <label for="historyFrom">
+        Alkaen
+      </label>
+
+      <input
+        id="historyFrom"
+        type="date"
+        [ngModel]="fromDate()"
+        (ngModelChange)="updateFromDate($event)">
+
+    </div>
+
+
+    <div class="filter-field">
+
+      <label for="historyTo">
+        Päättyen
+      </label>
+
+      <input
+        id="historyTo"
+        type="date"
+        [ngModel]="toDate()"
+        (ngModelChange)="updateToDate($event)">
+
+    </div>
+
+
+    <div class="filter-actions">
+
+      <button
+        type="button"
+        class="button button-secondary"
+        (click)="clearFilters()">
+
+        Tyhjennä suodattimet
+      </button>
+
+    </div>
+
+  </section>
+
+
+  @if (errorMessage()) {
+
+    <div class="message error-message">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+
+  @if (loading()) {
+
+    <div class="empty-state">
+      Ladataan historiaa...
+    </div>
+
+  } @else {
+
+    <div class="history-summary">
+
+      <span>
+        {{ filteredIssues().length }}
+        tulosta
+      </span>
+
+    </div>
+
+
+    @if (
+      filteredIssues().length === 0
+    ) {
+
+      <div class="empty-state">
+        Hakuehdoilla ei löytynyt vikailmoituksia.
+      </div>
+
+    } @else {
+
+      <div class="history-list">
+
+        @for (
+          issue of filteredIssues();
+          track issue.id
+        ) {
+
+          <article class="history-card">
+
+            <div class="card-top">
+
+              @if (
+                issue.status === 'DONE'
+              ) {
+
+                <span class="status-badge status-done">
+                  Valmis
+                </span>
+
+              } @else if (
+                issue.status === 'CANCELLED'
+              ) {
+
+                <span class="status-badge status-cancelled">
+                  Peruutettu
+                </span>
+
+              } @else {
+
+                <span class="status-badge">
+                  {{ statusLabel(issue.status) }}
+                </span>
+
+              }
+
+              <span class="issue-id">
+                #{{ issue.id }}
+              </span>
+
+            </div>
+
+
+            <h2 class="issue-description">
+              {{ issue.description }}
+            </h2>
+
+
+            <div class="issue-meta">
+
+              <div class="meta-item">
+
+                <span class="meta-label">
+                  Ilmoittaja
+                </span>
+
+                <span class="meta-value">
+                  {{ issue.reporterName }}
+                </span>
+
+              </div>
+
+
+              <div class="meta-item">
+
+                <span class="meta-label">
+                  Ilmoitettu
+                </span>
+
+                <span class="meta-value">
+                  {{ issue.createdAt | date:'dd.MM.yyyy HH:mm' }}
+                </span>
+
+              </div>
+
+
+              @if (
+                closedAt(issue)
+              ) {
+
+                <div class="meta-item">
+
+                  <span class="meta-label">
+                    Suljettu
+                  </span>
+
+                  <span class="meta-value">
+                    {{ closedAt(issue) | date:'dd.MM.yyyy HH:mm' }}
+                  </span>
+
+                </div>
+
+              }
+
+
+              @if (
+                issue.assignedToName
+              ) {
+
+                <div class="meta-item">
+
+                  <span class="meta-label">
+                    Huoltaja
+                  </span>
+
+                  <span class="meta-value">
+                    {{ issue.assignedToName }}
+                  </span>
+
+                </div>
+
+              }
+
+            </div>
+
+
+            @if (
+              issue.status === 'DONE' &&
+              issue.resolutionDescription
+            ) {
+
+              <div class="result-box">
+
+                <span class="result-label">
+                  Korjaus
+                </span>
+
+                <p>
+                  {{ issue.resolutionDescription }}
+                </p>
+
+              </div>
+
+            }
+
+
+            @if (
+              issue.status === 'CANCELLED' &&
+              issue.cancellationReason
+            ) {
+
+              <div class="result-box cancelled-result">
+
+                <span class="result-label">
+                  Peruutuksen syy
+                </span>
+
+                <p>
+                  {{ issue.cancellationReason }}
+                </p>
+
+              </div>
+
+            }
+
+
+            <div class="card-actions">
+
+              <a
+                class="button button-secondary"
+                [routerLink]="[
+                  '/maintenance',
+                  issue.id
+                ]">
+
+                Avaa tiedot
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</section>

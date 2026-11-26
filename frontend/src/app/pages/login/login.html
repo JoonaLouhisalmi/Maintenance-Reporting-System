@@ -1,0 +1,69 @@
+<section class="login-card">
+  @if (loading()) {
+    <p>Ladataan...</p>
+  } @else {
+    @if (setupMode()) {
+      <h2>Luo ensimmäinen käyttäjä</h2>
+
+      <p>
+        Ensimmäisestä käyttäjästä tulee
+        järjestelmän ylläpitäjä.
+      </p>
+
+      <label for="name">
+        Nimi
+      </label>
+
+      <input
+        id="name"
+        type="text"
+        [formControl]="name">
+    } @else {
+      <h2>Kirjaudu huoltoon</h2>
+    }
+
+    <label for="username">
+      Käyttäjätunnus
+    </label>
+
+    <input
+      id="username"
+      type="text"
+      autocomplete="username"
+      [formControl]="username">
+
+    <label for="password">
+      Salasana
+    </label>
+
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      [formControl]="password">
+
+    @if (password.invalid && password.touched) {
+      <p class="error">
+        Salasanassa pitää olla vähintään
+        8 merkkiä.
+      </p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error">
+        {{ errorMessage() }}
+      </p>
+    }
+
+    <button
+      type="button"
+      (click)="submit()"
+      [disabled]="sending()">
+      @if (setupMode()) {
+        Luo käyttäjä
+      } @else {
+        Kirjaudu
+      }
+    </button>
+  }
+</section>

@@ -1,0 +1,607 @@
+<a
+  class="back-link"
+  routerLink="/maintenance">
+
+  ← Takaisin huoltoon
+</a>
+
+@if (loading()) {
+  <p>Ladataan...</p>
+}
+
+@if (errorMessage()) {
+  <p class="error">
+    {{ errorMessage() }}
+  </p>
+}
+
+@if (issue(); as issue) {
+
+  <section class="details-card">
+
+    <div class="details-header">
+
+      <div>
+
+        <h2>
+          Vikailmoitus #{{ issue.id }}
+        </h2>
+
+        <span
+          class="status-pill"
+          [class.new]="
+            issue.status === 'NEW'
+          "
+          [class.in-progress]="
+            issue.status === 'IN_PROGRESS'
+          "
+          [class.done]="
+            issue.status === 'DONE'
+          ">
+
+          {{
+            statusLabel(
+              issue.status
+            )
+          }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="metadata-grid">
+
+      <div>
+
+        <strong>
+          Ilmoittaja
+        </strong>
+
+        <p>
+          {{ issue.reporterName }}
+        </p>
+
+      </div>
+
+      <div>
+
+        <strong>
+          Ilmoitettu
+        </strong>
+
+        <p>
+          {{
+            issue.createdAt
+              | date:'dd.MM.yyyy HH:mm'
+          }}
+        </p>
+
+      </div>
+
+      @if (
+        issue.assignedToName
+      ) {
+
+        <div>
+
+          <strong>
+            Huoltaja
+          </strong>
+
+          <p>
+            {{ issue.assignedToName }}
+          </p>
+
+        </div>
+
+      }
+
+      @if (
+        issue.completedAt
+      ) {
+
+        <div>
+
+          <strong>
+            Valmistunut
+          </strong>
+
+          <p>
+            {{
+              issue.completedAt
+                | date:'dd.MM.yyyy HH:mm'
+            }}
+          </p>
+
+        </div>
+
+      }
+
+      @if (
+        issue.cancelledAt
+      ) {
+
+        <div>
+
+          <strong>
+            Peruutettu
+          </strong>
+
+          <p>
+            {{
+              issue.cancelledAt
+                | date:'dd.MM.yyyy HH:mm'
+            }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+    <section class="description-section">
+
+      <h3>
+        Vikakuvaus
+      </h3>
+
+      <p>
+        {{ issue.description }}
+      </p>
+
+    </section>
+
+    @if (
+      issue.status === 'DONE'
+    ) {
+
+      <section class="description-section">
+
+        <h3>
+          Korjaustoimenpide
+        </h3>
+
+        @if (
+          issue.resolutionDescription
+        ) {
+
+          <p>
+            {{
+              issue.resolutionDescription
+            }}
+          </p>
+
+        } @else {
+
+          <p>
+            Korjauskuvausta ei ole kirjattu.
+          </p>
+
+        }
+
+      </section>
+
+    }
+
+    @if (
+      issue.status === 'CANCELLED'
+    ) {
+
+      <section class="description-section">
+
+        <h3>
+          Peruutuksen syy
+        </h3>
+
+        <p>
+          {{
+            issue.cancellationReason
+            ||
+            'Peruutuksen syytä ei ole kirjattu.'
+          }}
+        </p>
+
+      </section>
+
+    }
+
+    @if (
+      issue.attachments.length > 0
+    ) {
+
+      <section>
+
+        <h3>
+          Kuvat ja videot
+        </h3>
+
+        <div class="attachment-grid">
+
+          @for (
+            attachment
+              of issue.attachments;
+            track attachment.id
+          ) {
+
+            <div class="attachment">
+
+              @if (
+                isImage(
+                  attachment.contentType
+                )
+              ) {
+
+                <img
+                  [src]="
+                    fileUrl(
+                      attachment.filePath
+                    )
+                  "
+                  [alt]="
+                    attachment.originalFileName
+                  ">
+
+              }
+
+              @if (
+                isVideo(
+                  attachment.contentType
+                )
+              ) {
+
+                <video
+                  controls
+                  [src]="
+                    fileUrl(
+                      attachment.filePath
+                    )
+                  ">
+                </video>
+
+              }
+
+              <small>
+                {{
+                  attachment.originalFileName
+                }}
+              </small>
+
+              <button
+                type="button"
+                class="secondary"
+                [disabled]="
+                  deletingAttachmentId() ===
+                  attachment.id
+                "
+                (click)="
+                  deleteAttachment(
+                    attachment.id
+                  )
+                ">
+
+                @if (
+                  deletingAttachmentId() ===
+                  attachment.id
+                ) {
+                  Poistetaan...
+                } @else {
+                  Poista liite
+                }
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+    <section>
+
+      <h3>
+        Tilanne
+      </h3>
+
+      @if (
+        issue.statusHistory &&
+        issue.statusHistory.length > 0
+      ) {
+
+        <div class="timeline">
+
+          @for (
+            history
+              of issue.statusHistory;
+            track history.id
+          ) {
+
+            <div class="timeline-item">
+
+              <strong>
+                {{
+                  statusLabel(
+                    history.status
+                  )
+                }}
+              </strong>
+
+              <span>
+                {{
+                  history.changedAt
+                    | date:'dd.MM.yyyy HH:mm'
+                }}
+              </span>
+
+              @if (
+                history.changedByName
+              ) {
+
+                <span>
+                  {{
+                    history.changedByName
+                  }}
+                </span>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+    <section>
+
+      <h3>
+        Huollon kommentit
+      </h3>
+
+      @if (
+        issue.comments &&
+        issue.comments.length > 0
+      ) {
+
+        <div class="comments">
+
+          @for (
+            commentItem
+              of issue.comments;
+            track commentItem.id
+          ) {
+
+            <article class="comment">
+
+              <div class="comment-header">
+
+                <strong>
+                  {{
+                    commentItem.authorName
+                    ||
+                    'Tuntematon käyttäjä'
+                  }}
+                </strong>
+
+                <span>
+                  {{
+                    commentItem.createdAt
+                      | date:'dd.MM.yyyy HH:mm'
+                  }}
+                </span>
+
+              </div>
+
+              <p>
+                {{ commentItem.text }}
+              </p>
+
+            </article>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <p>
+          Ei kommentteja.
+        </p>
+
+      }
+
+      @if (
+        issue.status !== 'DONE' &&
+        issue.status !== 'CANCELLED'
+      ) {
+
+        <div class="comment-form">
+
+          <label for="comment">
+            Lisää kommentti
+          </label>
+
+          <textarea
+            id="comment"
+            rows="4"
+            [formControl]="comment">
+          </textarea>
+
+          <button
+            type="button"
+            (click)="addComment()"
+            [disabled]="
+              actionLoading()
+            ">
+
+            @if (
+              actionLoading()
+            ) {
+              Odota...
+            } @else {
+              Lisää kommentti
+            }
+
+          </button>
+
+        </div>
+
+      }
+
+    </section>
+
+    @if (
+      issue.status ===
+      'IN_PROGRESS'
+    ) {
+
+      <section class="comment-form">
+
+        <h3>
+          Korjaustoimenpide
+        </h3>
+
+        <label
+          for="resolutionDescription">
+
+          Mitä vialle tehtiin?
+        </label>
+
+        <textarea
+          id="resolutionDescription"
+          rows="5"
+          [formControl]="
+            resolutionDescription
+          "
+          placeholder="Esim. Vaihdettu kontaktori K3 ja testattu kuljettimen toiminta.">
+        </textarea>
+
+        @if (
+          resolutionDescription.invalid &&
+          resolutionDescription.touched
+        ) {
+
+          <p class="error">
+            Korjauskuvaus on pakollinen.
+          </p>
+
+        }
+
+      </section>
+
+    }
+
+    @if (
+      issue.status === 'NEW'
+    ) {
+
+      <section class="comment-form">
+
+        <h3>
+          Peruuta vikailmoitus
+        </h3>
+
+        <label
+          for="cancellationReason">
+
+          Miksi ilmoitus peruutetaan?
+        </label>
+
+        <textarea
+          id="cancellationReason"
+          rows="3"
+          [formControl]="
+            cancellationReason
+          "
+          placeholder="Esim. Vikailmoitus tehtiin väärästä koneesta.">
+        </textarea>
+
+        @if (
+          cancellationReason.invalid &&
+          cancellationReason.touched
+        ) {
+
+          <p class="error">
+            Peruutuksen syy on pakollinen.
+          </p>
+
+        }
+
+      </section>
+
+    }
+
+    <div class="actions">
+
+      @if (
+        issue.status === 'NEW'
+      ) {
+
+        <button
+          type="button"
+          (click)="startIssue()"
+          [disabled]="
+            actionLoading()
+          ">
+
+          @if (
+            actionLoading()
+          ) {
+            Odota...
+          } @else {
+            Ota työn alle
+          }
+
+        </button>
+
+        <button
+          type="button"
+          class="secondary"
+          (click)="cancelIssue()"
+          [disabled]="
+            actionLoading()
+          ">
+
+          Peruuta ilmoitus
+        </button>
+
+      }
+
+      @if (
+        issue.status ===
+        'IN_PROGRESS'
+      ) {
+
+        <button
+          type="button"
+          (click)="completeIssue()"
+          [disabled]="
+            actionLoading()
+          ">
+
+          @if (
+            actionLoading()
+          ) {
+            Odota...
+          } @else {
+            Merkitse valmiiksi
+          }
+
+        </button>
+
+      }
+
+    </div>
+
+  </section>
+
+}

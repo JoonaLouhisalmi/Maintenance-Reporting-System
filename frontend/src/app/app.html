@@ -1,0 +1,82 @@
+<header class="app-header">
+
+  <div class="header-content">
+
+    <div class="brand">
+      <h1>Huolto</h1>
+      <span>
+        Vikailmoitusjärjestelmä
+      </span>
+    </div>
+
+    <nav>
+
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{
+          exact: true
+        }">
+
+        Ilmoita vika
+      </a>
+
+      @if (auth.currentUser()) {
+
+        <a
+          routerLink="/maintenance"
+          routerLinkActive="active">
+          Huolto
+        </a>
+
+        <a
+          routerLink="/history"
+          routerLinkActive="active">
+          Historia
+        </a>
+
+        <a
+          routerLink="/account"
+          routerLinkActive="active">
+          Oma tili
+        </a>
+
+        @if (
+          auth.currentUser()?.role ===
+          'ADMIN'
+        ) {
+          <a
+            routerLink="/admin"
+            routerLinkActive="active">
+
+            Käyttäjät
+          </a>
+        }
+
+        <button
+          type="button"
+          (click)="logout()">
+
+          Kirjaudu ulos
+        </button>
+
+      } @else {
+
+        <a
+          routerLink="/login"
+          routerLinkActive="active">
+
+          Kirjaudu
+        </a>
+
+      }
+
+    </nav>
+
+  </div>
+
+</header>
+
+<main class="page-container">
+  <router-outlet />
+</main>
